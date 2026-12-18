@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "da33d424633d8941c792c0c81f00cbc7d6c83a2d22c24d6fea837c9805324bf3",
       "source": {
-        "revision": "2c6b466c64746e923b03d261e6b2d1609ce32982",
+        "revision": "a7a3e6c3f5520a141172a9ec135a43b10d4e7c4d",
         "path": "README.md",
-        "sha256": "74e93b601ee4f451d2e3dcfa5bd6f1377ace70e9fe9b3fb05b0352960118a71a",
+        "sha256": "d829806c046a1c0c0f66aceb075364897a74a3e2ac95b91a8e513790a7194669",
         "authors": [
           "Jian Wang",
           "Wenbin Wang",
