@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive integer and $p\\ge 2$ an integer.",
+      "id": "vertex-and-color-domains",
+      "lean_fragment": "∀ (n p : ℕ), 0 < n → 2 ≤ p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $i=1,\\ldots,p$, let $H_i\\subseteq\\binom{[n]}{3}$, where $[n]=\\{1,\\ldots,n\\}$.",
+      "id": "uniform-layer-sets",
+      "lean_fragment": "∀ H : Fin p → Finset (Finset (Fin n)),\n      (∀ i, ∀ e ∈ H i, e.card = 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the colored sum $H_1+\\cdots+H_p$, each edge in $H_i$ contributes a copy of color $i$.",
+      "id": "colored-edge-copies",
+      "lean_fragment": "({0, 1, 2} : Finset (Fin 5)).map f ∈ H i ∧\n    ({0, 1, 3} : Finset (Fin 5)).map f ∈ H j ∧\n    ({2, 3, 4} : Finset (Fin 5)).map f ∈ H k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The generalized triangle $F_5$ has five distinct vertices $a,b,c,d,e$ and edges $abc,abd,cde$.",
+      "id": "injective-generalized-triangle",
+      "lean_fragment": "∃ (f : Fin 5 ↪ Fin n) (i j k : Fin p),\n    ({i, j, k} : Finset (Fin p)).card = 2 ∧\n    ({0, 1, 2} : Finset (Fin 5)).map f ∈ H i ∧\n    ({0, 1, 3} : Finset (Fin 5)).map f ∈ H j ∧\n    ({2, 3, 4} : Finset (Fin 5)).map f ∈ H k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy of $F_5$ is two-colored if its three selected edge copies use exactly two distinct colors.",
+      "id": "exactly-two-colors",
+      "lean_fragment": "({i, j, k} : Finset (Fin p)).card = 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If the colored sum has no such copy, the conjecture asserts that",
+      "id": "forbidden-copy-absence",
+      "lean_fragment": "¬ WangWangYang.hasTwoColoredF5 H →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The left side counts each triple once for each layer containing it.",
+      "id": "total-layer-edge-count",
+      "lean_fragment": "(∑ i, (H i).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{i=1}^{p}|H_i|\\le \\max\\left\\{\\binom{n}{3},\\,p\\left\\lfloor\\frac{n}{3}\\right\\rfloor\\left\\lfloor\\frac{n+1}{3}\\right\\rfloor\\left\\lfloor\\frac{n+2}{3}\\right\\rfloor\\right\\}.\n$$",
+      "id": "maximum-bound",
+      "lean_fragment": "(∑ i, (H i).card) ≤ max (n.choose 3) (p * (n / 3) * ((n + 1) / 3) * ((n + 2) / 3))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a7a3e6c3f5520a141172a9ec135a43b10d4e7c4d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the full universally quantified conjecture, including the exact color convention and multiplicity count. Two copies of the six-edge star on five vertices provide a counterexample because every star edge contains the center, whereas the three generalized-triangle edges have empty common intersection. The total of twelve exceeds the proposed upper bound of ten.",
+      "credit": "Jian Wang, Wenbin Wang and Weihua Yang proposed the conjecture in the 2025 arXiv version of their paper and restated it in the 2026 journal version. Trureturing established the fixed-support maximum for two layers and documented the repeated-star counterexample on five vertices.",
+      "motivation": "Wang, Wang and Yang asked whether their two-colored version of Mantel's theorem has a counterpart for generalized triangles in three-uniform hypergraphs. Their proposed bound measures the total number of edge copies across the color layers.",
+      "statement": "Let $n$ be a positive integer and $p\\ge 2$ an integer. For each $i=1,\\ldots,p$, let $H_i\\subseteq\\binom{[n]}{3}$, where $[n]=\\{1,\\ldots,n\\}$. In the colored sum $H_1+\\cdots+H_p$, each edge in $H_i$ contributes a copy of color $i$.\n\nThe generalized triangle $F_5$ has five distinct vertices $a,b,c,d,e$ and edges $abc,abd,cde$. A copy of $F_5$ is two-colored if its three selected edge copies use exactly two distinct colors. If the colored sum has no such copy, the conjecture asserts that\n$$\n\\sum_{i=1}^{p}|H_i|\\le \\max\\left\\{\\binom{n}{3},\\,p\\left\\lfloor\\frac{n}{3}\\right\\rfloor\\left\\lfloor\\frac{n+1}{3}\\right\\rfloor\\left\\lfloor\\frac{n+2}{3}\\right\\rfloor\\right\\}.\n$$\nThe left side counts each triple once for each layer containing it.",
+      "title": "Wang–Wang–Yang conjecture on the total edge count of layers avoiding the two-colored generalized triangle"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题表达完整的全称猜想，明确了颜色规则和边副本的逐层计数。五顶点全星的每条边都包含中心，而广义三角形三条边的公共交集为空，因此取两层相同的六边全星便构成反例。十二个边副本超过猜想上界十。",
+      "credit": "Jian Wang、Wenbin Wang 和 Weihua Yang 在 2025 年的 arXiv 预印本中提出猜想，并在 2026 年期刊版中重述。Trureturing 建立了两个颜色层在固定支撑下的最大值定理，并记录了五顶点双层全星反例。",
+      "motivation": "Jian Wang、Wenbin Wang 和 Weihua Yang 询问，双色 Mantel 定理能否推广到三一致超图中的广义三角形。猜想给出了所有颜色层的边副本总数的上界。",
+      "statement": "设 $n$ 为正整数，$p\\ge 2$ 为整数。对每个 $i=1,\\ldots,p$，取 $H_i\\subseteq\\binom{[n]}{3}$，其中 $[n]=\\{1,\\ldots,n\\}$。在带色和 $H_1+\\cdots+H_p$ 中，$H_i$ 中的每条边贡献一个颜色为 $i$ 的副本。\n\n广义三角形 $F_5$ 有五个互异顶点 $a,b,c,d,e$，三条边是 $abc,abd,cde$。若所选的三个边副本恰好使用两种不同的颜色，就称这一份 $F_5$ 为双色副本。若带色和中没有双色 $F_5$ 副本，猜想断言\n$$\n\\sum_{i=1}^{p}|H_i|\\le \\max\\left\\{\\binom{n}{3},\\,p\\left\\lfloor\\frac{n}{3}\\right\\rfloor\\left\\lfloor\\frac{n+1}{3}\\right\\rfloor\\left\\lfloor\\frac{n+2}{3}\\right\\rfloor\\right\\}.\n$$\n左边按层计数。同一个三元组属于几层，就计几次。",
+      "title": "Wang–Wang–Yang 关于避开双色广义三角形的超图各层总边数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-200607-7C72-TwoColoredGeneralizedTriangleEdgeBound",
+  "review_scope": {
+    "boundary_cases": "When n is one or two, uniformity forces zero edges and both bound terms equal zero. When n is three or four, no injective five-vertex pattern can exist and those orders remain in the universal quantifiers. Five vertices and two layers are admitted and provide the full-star counterexample with bound ten. Color sets of size one or three are excluded by the exactly-two test.",
+    "correspondence": {
+      "conclusion": "The sum of the cardinalities of the p layers is at most the maximum of the binomial coefficient and the product of p with the three floor factors in the source.",
+      "correspondence": "The two source editions, both frozen README language sections, the detail JSON and the Lean proposition agree on all mathematical clauses. Reindexing vertices and colors from one-based labels to zero-based finite types preserves edges, embeddings, colors and counts. All bilingual statement and assumption formulas rendered successfully with the locked KaTeX 0.19.1 package.",
+      "definitions": "The common vertex set is represented by Fin n, each color by Fin p, each layer by finite sets of unordered triples, and the generalized triangle by the injective image of the three pattern triples. Exactly two selected colors means the finite set of selected indices has cardinality two.",
+      "hypotheses": "The natural-number domains are n positive and p at least two. Every edge has cardinality three, and the entire colored sum avoids all injective copies of the pattern whose selected colors are exactly two.",
+      "reviewer": "site-review-1lsUCLRkMPKwqLyCJ794-77DLXg-Y4PAlp6OVh6TjuA",
+      "scope": "The target records the positive universal assertion in the original paper. Trureturing's fixed-support theorem is quantified over supports for two layers, and its documented five-vertex repeated-star application suffices to negate the complete universal assertion.",
+      "source_statement": "arXiv:2507.04579v2, Section 5, Conjecture 5.2, page 17, and The Electronic Journal of Combinatorics 33(4), P4.18, Section 5, Conjecture 23, page 22, give the same universal colored generalized-triangle upper bound."
+    },
+    "dependencies": "Target.lean imports Mathlib. The disproof candidate imports the frozen target and D5.S3.Combinatorics.Hypergraphs.WangWangYangF5Refutation at f756fd7a6fd9869b09ad875b9114a42b6a8d663d. The upstream KHypergraph record has edges and the uniformity field. The fixedSupportMaximum theorem supplies attainment, and starUnused identifies all six star edges as unused. Source and mathematics were independently checked. Kernel validation of the candidate belongs to the formal CI workflow.",
+    "domains": "All domains are explicit in the target: natural numbers n and p, finite vertex and color types, and arbitrary finite sets of vertex sets constrained to triples. There is no constraint requiring disjoint layers or nonempty layers.",
+    "nonvacuity": "Empty layers satisfy the premises at every permitted order and number of layers. More substantively, the repeated six-edge star on five vertices is a feasible family of total twelve, disproving the bound of ten. Its lack of any pattern embedding follows from the empty intersection of the three pattern triples.",
+    "preparer": "site-publication-a7a3e6c3f5520a141172a9ec135a43b10d4e7c4d",
+    "reviewer": "site-review-1lsUCLRkMPKwqLyCJ794-77DLXg-Y4PAlp6OVh6TjuA",
+    "source_sha256": "d829806c046a1c0c0f66aceb075364897a74a3e2ac95b91a8e513790a7194669",
+    "target_digest": "da33d424633d8941c792c0c81f00cbc7d6c83a2d22c24d6fea837c9805324bf3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jian Wang",
+      "Wenbin Wang",
+      "Weihua Yang"
+    ],
+    "locator": "arXiv version 2, Section 5, Conjecture 5.2, page 17. Journal version, Section 5, Conjecture 23, page 22.",
+    "path": "README.md",
+    "prior_credit": "Trureturing's fixed-support theorem supplies an attaining two-layer family. Its documented application uses two copies of the full star on five vertices and disproves the entire conjecture.",
+    "revision": "a7a3e6c3f5520a141172a9ec135a43b10d4e7c4d",
+    "sha256": "d829806c046a1c0c0f66aceb075364897a74a3e2ac95b91a8e513790a7194669"
+  },
+  "source_digest": "d829806c046a1c0c0f66aceb075364897a74a3e2ac95b91a8e513790a7194669",
+  "sources": {
+    "README.md": {
+      "sha256": "d829806c046a1c0c0f66aceb075364897a74a3e2ac95b91a8e513790a7194669"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- An injective generalized triangle whose three selected edge copies use exactly two colors. -/\ndef WangWangYang.hasTwoColoredF5 {n p : ℕ} (H : Fin p → Finset (Finset (Fin n))) : Prop :=\n  ∃ (f : Fin 5 ↪ Fin n) (i j k : Fin p),\n    ({i, j, k} : Finset (Fin p)).card = 2 ∧\n    ({0, 1, 2} : Finset (Fin 5)).map f ∈ H i ∧\n    ({0, 1, 3} : Finset (Fin 5)).map f ∈ H j ∧\n    ({2, 3, 4} : Finset (Fin 5)).map f ∈ H k\n\n/-- Wang–Wang–Yang, arXiv:2507.04579v2, Conjecture 5.2 (EJC Conjecture 23). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n p : ℕ), 0 < n → 2 ≤ p →\n    ∀ H : Fin p → Finset (Finset (Fin n)),\n      (∀ i, ∀ e ∈ H i, e.card = 3) →\n      ¬ WangWangYang.hasTwoColoredF5 H →\n      (∑ i, (H i).card) ≤ max (n.choose 3) (p * (n / 3) * ((n + 1) / 3) * ((n + 2) / 3))\n",
+    "state": "preparing",
+    "target_digest": "da33d424633d8941c792c0c81f00cbc7d6c83a2d22c24d6fea837c9805324bf3"
+  },
+  "target_id": "proposition"
+}
