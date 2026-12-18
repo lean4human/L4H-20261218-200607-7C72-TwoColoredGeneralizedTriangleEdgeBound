@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target includes n equal to one, two, three, four and five. The case p equal to two is included.",
+      "clause": "vertex-and-color-domains",
+      "conclusion": "The bound must hold at every admissible pair n and p whenever the remaining hypotheses hold.",
+      "definitions": "Fin n represents a common vertex set of size n and Fin p represents the p named colors.",
+      "dependencies": "Natural numbers, their order and finite index types come from Mathlib. The interpretation uses a relabeling of vertices and colors.",
+      "hypotheses": "The implication premises impose n strictly positive and p at least two, precisely the stated ranges.",
+      "nonvacuity": "For every admissible n and p, choosing all layers empty satisfies uniformity and forbidden-copy avoidance.",
+      "quantifiers": "Both n and p are universally quantified, before the family of layers is chosen.",
+      "scope_and_credit": "This is the entire range of Wang, Wang and Yang's conjectures 5.2 and 23. No matching-number or large-order condition occurs there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For fewer than three vertices the uniformity condition forces all layers to be empty. No lower bound on layer size is imposed.",
+      "clause": "uniform-layer-sets",
+      "conclusion": "Every family of subsets of the complete triple system is represented and subject to the same claimed upper bound.",
+      "definitions": "A layer is a finite set of unordered vertex sets. The uniformity premise requires each included vertex set to contain exactly three distinct vertices.",
+      "dependencies": "Fin and Finset provide finite vertices and extensional edge sets. The explicit uniformity premise supplies the three-uniform condition.",
+      "hypotheses": "The cardinality-three requirement applies to every edge in every layer. Empty layers and overlaps across layers are permitted.",
+      "nonvacuity": "On five vertices each of the six triples through a fixed vertex has size three, so each full-star layer is admissible.",
+      "quantifiers": "The universal H ranges over every function from the finite color index type to a finite set of finite vertex sets.",
+      "scope_and_credit": "The layers match the families in both printed conjectures. The two-copy full-star application comes from Trureturing's fixed-support result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When two layers are identical, each shared edge has two available colors. A triple occurring in only one layer has one available color.",
+      "clause": "colored-edge-copies",
+      "conclusion": "A proposed triangle uses three available colored edge copies, with the color-cardinality condition imposed separately.",
+      "definitions": "Membership in the chosen layer represents the availability of the corresponding edge copy in precisely that color.",
+      "dependencies": "Finset.map transports an edge along the vertex embedding, and layer membership records the available copy. No separate multigraph datatype is required.",
+      "hypotheses": "Every selected edge must be present in its assigned layer. A single triple may be available in several distinct layers.",
+      "nonvacuity": "Taking both layers as the full star gives two color choices for every star edge and still prevents the required uncolored pattern.",
+      "quantifiers": "The existential color choices i, j and k each range independently over all p layers for a proposed forbidden copy.",
+      "scope_and_credit": "Journal page 22 explicitly assigns color i to each copy of an edge from layer i, agreeing with the graph convention in arXiv v2 Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An embedding is impossible below five vertices. At five vertices it ranges over all permutations of the ambient vertex set.",
+      "clause": "injective-generalized-triangle",
+      "conclusion": "The existence test detects the generalized triangle exactly when all three mapped edges have the required layer memberships and colors.",
+      "definitions": "Pattern labels zero through four correspond to a through e, with the three mapped triples corresponding to abc, abd and cde.",
+      "dependencies": "The embedding type provides injectivity and Finset.map preserves edge membership under relabeling. These are standard Mathlib constructions.",
+      "hypotheses": "Injectivity guarantees five distinct vertices. The three membership tests ask for a subgraph copy and permit additional ambient edges.",
+      "nonvacuity": "On five vertices the identity embedding can realize the three specified triples in layers of suitable colors. The predicate can therefore be true.",
+      "quantifiers": "The existential embedding ranges over every injective assignment of the five labeled pattern vertices to ambient vertices.",
+      "scope_and_credit": "The pattern agrees with the abstract and Section 1 of both versions of Wang, Wang and Yang's paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With two layers the test includes every mixed assignment and excludes constant assignments. With three or more layers it also excludes assignments of three distinct colors.",
+      "clause": "exactly-two-colors",
+      "conclusion": "The forbidden-copy predicate recognizes precisely the color multiplicity pattern consisting of a repeated color and one different color.",
+      "definitions": "A Finset of the three indices removes repeats. Its cardinality equals two exactly when two indices agree and the remaining index differs.",
+      "dependencies": "Finite-set cardinality on Fin p implements the equality test directly. The edge membership conditions use the same three indices.",
+      "hypotheses": "The three mapped edges must be available in their assigned layers and the selected indices must have cardinality two.",
+      "nonvacuity": "The index assignment zero, zero, one is available whenever p is at least two and satisfies the cardinality test.",
+      "quantifiers": "The cardinality test concerns the three existentially selected layer indices, with all choices among the p named colors permitted.",
+      "scope_and_credit": "Journal Conjecture 23 is preceded by an explicit exactly-two-color definition. ArXiv v2 Section 1 uses the same two-color convention for graph triangles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n less than five the premise holds automatically because no embedding exists. For n equal to five the full star satisfies it by empty triple intersection.",
+      "clause": "forbidden-copy-absence",
+      "conclusion": "The edge bound is asserted for the families satisfying this exact forbidden-copy premise.",
+      "definitions": "The predicate combines geometric pattern membership and exact two-color cardinality, so its negation expresses the stated colored-sum freeness.",
+      "dependencies": "The negation is applied to the local predicate WangWangYang.hasTwoColoredF5. Its body agrees with the upstream HasTwoColoredF5 applied to the layer edge sets.",
+      "hypotheses": "This is the freeness premise of the implication under the domain and uniformity premises. It places no further conditions on H.",
+      "nonvacuity": "The repeated full star on five vertices has six edges in each layer and no embedding of the pattern. It satisfies the premise with positive total.",
+      "quantifiers": "Negating the existential predicate excludes every injective embedding together with every eligible selection of three layer indices.",
+      "scope_and_credit": "The premise is the one stated in both conjectures. Trureturing's counterexample establishes it by proving the support contains no injective generalized triangle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty layers contribute zero. Repeating a layer of six edges in two colors contributes twelve to the sum.",
+      "clause": "total-layer-edge-count",
+      "conclusion": "The left-hand side is the total colored edge multiplicity appearing in the conjectured inequality.",
+      "definitions": "Each summand counts the distinct triples in one layer. Adding these cardinalities counts all available colored copies across layers.",
+      "dependencies": "BigOperators and Finset.card supply the natural-number sum of the finite layer cardinalities over Fin p.",
+      "hypotheses": "Every layer is a set of triples. Shared triples contribute to every layer in which they occur.",
+      "nonvacuity": "The admissible five-vertex star family contributes six plus six, giving an explicit positive left-hand side of twelve.",
+      "quantifiers": "The finite sum ranges over every color index, for each family H chosen under the universal quantification.",
+      "scope_and_credit": "Both source formulas use the sum of the layer sizes. The prior Trureturing refutation exploits exactly that copy-counting convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to one or two both terms vanish, agreeing with empty layers. At n equal to five and p equal to two the terms are ten and eight.",
+      "clause": "maximum-bound",
+      "conclusion": "The total is bounded above by the maximum of n choose three and p times the product of the three consecutive floor factors.",
+      "definitions": "Nat.choose gives the number of ambient triples. Natural-number division by three gives each displayed floor, and max selects the larger of the two terms.",
+      "dependencies": "Nat.choose, Nat.div, multiplication, max and the finite sum are Mathlib or Lean core operations. The source formula renders identically in both languages.",
+      "hypotheses": "The bound has exactly the previously stated premises of the universal conjecture. All arithmetic takes place in the natural numbers.",
+      "nonvacuity": "The feasible repeated-star total twelve exceeds the maximum ten, so the hypotheses are realizable and the universal bound is false.",
+      "quantifiers": "The inequality is the conclusion for every n, p and H satisfying the domain, edge uniformity and freeness premises.",
+      "scope_and_credit": "This is exactly the inequality of arXiv v2 Conjecture 5.2 and journal Conjecture 23. Trureturing's repeated-star application of its fixed-support theorem refutes the universally quantified assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "730fa270bc495919c16aba980aab061eee4da9eea967d6abdce3921d7c50ed9d",
+  "repository": "lean4human/L4H-20261218-200607-7C72-TwoColoredGeneralizedTriangleEdgeBound",
+  "reviewer_operation": "site-review-1lsUCLRkMPKwqLyCJ794-77DLXg-Y4PAlp6OVh6TjuA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The arXiv v2 PDF matches the frozen PDF byte for byte. Its abstract and Section 1 define the generalized triangle and the colored graph convention, and Section 5, page 17, prints Conjecture 5.2. The journal PDF page 22 independently defines the edge-colored multi-3-graph, specifies exactly two colors among three selected copies, and prints Conjecture 23 with the same sum and maximum. Neither conjecture imposes a matching-number premise or a lower order beyond the ordinary positive vertex domain. The English and Chinese frozen statements and assumptions match the same revision of detail.json, and Target.lean matches both the recorded SHA-256 digest and the exact leanStatement. The eight clause records cover the domain, layer uniformity, colored edge copies, injective pattern, exactly two colors, freeness, total and numerical bound. The original-conjecture reference credits the three authors and the prior-solution reference gives the pinned Trureturing theorem and repeated-star application. The five-vertex example independently refutes the full assertion.",
+  "source_digest": "d829806c046a1c0c0f66aceb075364897a74a3e2ac95b91a8e513790a7194669",
+  "target_id": "proposition"
+}
