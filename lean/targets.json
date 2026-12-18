@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "da33d424633d8941c792c0c81f00cbc7d6c83a2d22c24d6fea837c9805324bf3",
-      "source": {
-        "revision": "a7a3e6c3f5520a141172a9ec135a43b10d4e7c4d",
-        "path": "README.md",
-        "sha256": "d829806c046a1c0c0f66aceb075364897a74a3e2ac95b91a8e513790a7194669",
-        "authors": [
-          "Jian Wang",
-          "Wenbin Wang",
-          "Weihua Yang"
-        ],
-        "locator": "arXiv version 2, Section 5, Conjecture 5.2, page 17. Journal version, Section 5, Conjecture 23, page 22.",
-        "prior_credit": "Trureturing's fixed-support theorem supplies an attaining two-layer family. Its documented application uses two copies of the full star on five vertices and disproves the entire conjecture."
-      },
       "reading": {
         "en": {
           "statement": "Let $n$ be a positive integer and $p\\ge 2$ an integer. For each $i=1,\\ldots,p$, let $H_i\\subseteq\\binom{[n]}{3}$, where $[n]=\\{1,\\ldots,n\\}$. In the colored sum $H_1+\\cdots+H_p$, each edge in $H_i$ contributes a copy of color $i$.\n\nThe generalized triangle $F_5$ has five distinct vertices $a,b,c,d,e$ and edges $abc,abd,cde$. A copy of $F_5$ is two-colored if its three selected edge copies use exactly two distinct colors. If the colored sum has no such copy, the conjecture asserts that\n$$\n\\sum_{i=1}^{p}|H_i|\\le \\max\\left\\{\\binom{n}{3},\\,p\\left\\lfloor\\frac{n}{3}\\right\\rfloor\\left\\lfloor\\frac{n+1}{3}\\right\\rfloor\\left\\lfloor\\frac{n+2}{3}\\right\\rfloor\\right\\}.\n$$\nThe left side counts each triple once for each layer containing it.",
@@ -37,7 +23,45 @@
           "title": "Wang–Wang–Yang 关于避开双色广义三角形的超图各层总边数的猜想",
           "value": "作者询问双色 Mantel 定理是否能推广到三一致超图中的广义三角形。形式化明确了选取边副本的颜色规则和猜想上界所用的逐层计数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "When n is one or two, uniformity forces zero edges and both bound terms equal zero. When n is three or four, no injective five-vertex pattern can exist and those orders remain in the universal quantifiers. Five vertices and two layers are admitted and provide the full-star counterexample with bound ten. Color sets of size one or three are excluded by the exactly-two test.",
+        "correspondence": {
+          "conclusion": "The sum of the cardinalities of the p layers is at most the maximum of the binomial coefficient and the product of p with the three floor factors in the source.",
+          "correspondence": "The two source editions, both frozen README language sections, the detail JSON and the Lean proposition agree on all mathematical clauses. Reindexing vertices and colors from one-based labels to zero-based finite types preserves edges, embeddings, colors and counts. All bilingual statement and assumption formulas rendered successfully with the locked KaTeX 0.19.1 package.",
+          "definitions": "The common vertex set is represented by Fin n, each color by Fin p, each layer by finite sets of unordered triples, and the generalized triangle by the injective image of the three pattern triples. Exactly two selected colors means the finite set of selected indices has cardinality two.",
+          "hypotheses": "The natural-number domains are n positive and p at least two. Every edge has cardinality three, and the entire colored sum avoids all injective copies of the pattern whose selected colors are exactly two.",
+          "reviewer": "site-review-1lsUCLRkMPKwqLyCJ794-77DLXg-Y4PAlp6OVh6TjuA",
+          "scope": "The target records the positive universal assertion in the original paper. Trureturing's fixed-support theorem is quantified over supports for two layers, and its documented five-vertex repeated-star application suffices to negate the complete universal assertion.",
+          "source_statement": "arXiv:2507.04579v2, Section 5, Conjecture 5.2, page 17, and The Electronic Journal of Combinatorics 33(4), P4.18, Section 5, Conjecture 23, page 22, give the same universal colored generalized-triangle upper bound."
+        },
+        "dependencies": "Target.lean imports Mathlib. The disproof candidate imports the frozen target and D5.S3.Combinatorics.Hypergraphs.WangWangYangF5Refutation at f756fd7a6fd9869b09ad875b9114a42b6a8d663d. The upstream KHypergraph record has edges and the uniformity field. The fixedSupportMaximum theorem supplies attainment, and starUnused identifies all six star edges as unused. Source and mathematics were independently checked. Kernel validation of the candidate belongs to the formal CI workflow.",
+        "domains": "All domains are explicit in the target: natural numbers n and p, finite vertex and color types, and arbitrary finite sets of vertex sets constrained to triples. There is no constraint requiring disjoint layers or nonempty layers.",
+        "evidence": {
+          "audit_sha256": "2ec2920ab1d8f75524452e5770294cb3b3ef3b405ad2b8a49ca9a8a6a462ce77",
+          "owner_pull_request": 1,
+          "proposal_sha256": "730fa270bc495919c16aba980aab061eee4da9eea967d6abdce3921d7c50ed9d"
+        },
+        "nonvacuity": "Empty layers satisfy the premises at every permitted order and number of layers. More substantively, the repeated six-edge star on five vertices is a feasible family of total twelve, disproving the bound of ten. Its lack of any pattern embedding follows from the empty intersection of the three pattern triples.",
+        "preparer": "site-publication-a7a3e6c3f5520a141172a9ec135a43b10d4e7c4d",
+        "reviewer": "site-review-1lsUCLRkMPKwqLyCJ794-77DLXg-Y4PAlp6OVh6TjuA",
+        "source_sha256": "d829806c046a1c0c0f66aceb075364897a74a3e2ac95b91a8e513790a7194669",
+        "target_digest": "da33d424633d8941c792c0c81f00cbc7d6c83a2d22c24d6fea837c9805324bf3"
+      },
+      "source": {
+        "authors": [
+          "Jian Wang",
+          "Wenbin Wang",
+          "Weihua Yang"
+        ],
+        "locator": "arXiv version 2, Section 5, Conjecture 5.2, page 17. Journal version, Section 5, Conjecture 23, page 22.",
+        "path": "README.md",
+        "prior_credit": "Trureturing's fixed-support theorem supplies an attaining two-layer family. Its documented application uses two copies of the full star on five vertices and disproves the entire conjecture.",
+        "revision": "a7a3e6c3f5520a141172a9ec135a43b10d4e7c4d",
+        "sha256": "d829806c046a1c0c0f66aceb075364897a74a3e2ac95b91a8e513790a7194669"
+      },
+      "state": "ready",
+      "target_digest": "da33d424633d8941c792c0c81f00cbc7d6c83a2d22c24d6fea837c9805324bf3"
     }
   }
 }
